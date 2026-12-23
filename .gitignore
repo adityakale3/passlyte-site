@@ -1,0 +1,20 @@
+# Real deploy target for one AWS account. Not a secret, but not public either.
+.deploy.env
+
+# The two rejected first attempts at a landing page. Kept on disk as a record
+# of what was tried; they reference assets that no longer exist and would
+# render broken.
+old/
+
+# 5 MB of card artwork that nothing on the site references. Left out until
+# it is either used or deleted.
+assets/cards/
+
+.DS_Store
+__pycache__/
+*.pyc
+
+# Portal screenshots from the rejected first design. Referenced only by old/,
+# not deployed, not used by any live page. They show test fixtures rather than
+# real customers, but a website repo is not where they belong.
+assets/shots/
