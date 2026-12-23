@@ -722,15 +722,8 @@ a.art-tile:hover{transform:translateY(-3px)}
   font-size:10.5px;
   font-weight:600;
   letter-spacing:.105em;
-}
-.hero-grid>div:first-child::after{
-  content:"";
-  display:block;
-  width:34px;
-  height:2px;
-  margin-top:-13px;
-  margin-bottom:18px;
-  background:var(--orange);
+  padding-left:12px;
+  border-left:2px solid var(--orange);
 }
 .hero-grid h1{
   max-width:11.5ch;
