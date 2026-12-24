@@ -3,452 +3,76 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Passlyte — Apple &amp; Google Wallet loyalty cards for Indian shops</title>
-<meta name="description" content="Digital loyalty cards that live in Apple Wallet and Google Wallet. No app for your customers, nothing new at your till. ₹1,499 a month per shop." />
+<title>Passlyte — Digital loyalty cards for Apple &amp; Google Wallet</title>
+<meta name="description" content="Turn one-time visitors into repeat customers with digital loyalty cards in Apple Wallet and Google Wallet. No customer app, no new till hardware. ₹1,499 a month per shop." />
 <link rel="icon" href="assets/brand/favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/site.css" />
 <script>document.documentElement.className+=' js'</script>
-
 </head>
-<body>
+<body class="home-redesign">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
-  <div class="wrap nav-in">
-    <a class="nav-logo" href="./" aria-label="Passlyte home">
-      <img src="assets/brand/logo-light.webp" alt="Passlyte" width="540" height="143" />
-    </a>
-    <nav class="nav-links" aria-label="Main"><a href="features/">Features</a><a href="for/">Trades</a><a href="pricing.html">Pricing</a><a href="research/">Research</a></nav>
-    <div class="nav-cta">
-      <a class="btn btn-ghost" href="getting-started.html">How to start</a>
-      <a class="btn btn-primary" href="pricing.html">See the price</a>
-      <button class="nav-toggle" id="navBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
-    </div>
-  </div>
+ <div class="wrap nav-in">
+  <a class="nav-logo" href="./" aria-label="Passlyte home"><img src="assets/brand/logo-light.webp" alt="Passlyte" width="540" height="143" /></a>
+  <nav class="nav-links" aria-label="Main"><a href="getting-started.html">How it works</a><a href="for/">Use cases⌄</a><a href="pricing.html">Pricing</a><a href="research/">Resources⌄</a></nav>
+  <div class="nav-cta"><a class="btn btn-ghost" href="getting-started.html">How to start</a><a class="btn btn-primary" href="pricing.html">Start free trial</a><button class="nav-toggle" id="navBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span></button></div>
+ </div>
 </header>
-<div class="drawer" id="drawer">
-  <div class="wrap">
-    <nav aria-label="Mobile"><a href="features/">Features</a><a href="for/">Trades</a><a href="pricing.html">Pricing</a><a href="research/">Research</a></nav>
-    <a class="btn btn-primary" href="pricing.html">See the price</a>
-    <a class="btn btn-ghost" href="getting-started.html" style="margin-top:10px">How to start</a>
-  </div>
-</div>
+<div class="drawer" id="drawer"><div class="wrap"><nav aria-label="Mobile"><a href="getting-started.html">How it works</a><a href="for/">Use cases</a><a href="pricing.html">Pricing</a><a href="research/">Resources</a></nav><a class="btn btn-primary" href="pricing.html">Start free trial</a></div></div>
 <main id="main">
-
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>The loyalty card lives in the phone they already carry.</h1>
-      <p class="lede">Your customer already scans a QR code to pay you. This is the same motion. One scan and your card sits in their wallet, next to their train ticket — counting itself, every visit.</p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="pricing.html">See the price <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-        <a class="btn btn-ghost" href="getting-started.html">How it works</a>
-      </div>
-      <div class="hero-facts">
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> No app for them to install</span>
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Nothing new at your till</span>
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> 14 days free</span>
-      </div>
-    </div>
-    <div>
-      <div class="pass" id="passCard">
-  <div class="pass-art" style="background-image:url('assets/art/lift640/loyalty_stamp--tapri-neon.webp')"></div>
-  <div class="pass-scrim"></div>
-  <div class="pass-in">
-    <div class="pass-top"><div class="pass-mark">RC</div><div class="pass-shop">Rivet Coffee</div></div>
-    <div>
-      <div class="pass-label">Stamps</div>
-      <div class="stamps" id="stamps"><div class="stamp on" data-i="0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div><div class="stamp on" data-i="1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div><div class="stamp on" data-i="2"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div><div class="stamp on" data-i="3"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div><div class="stamp on" data-i="4"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div><div class="stamp on" data-i="5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div><div class="stamp on" data-i="6"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div><div class="stamp" data-i="7"></div><div class="stamp" data-i="8"></div><div class="stamp" data-i="9"></div></div>
-    </div>
-    <div class="pass-foot">
-      <div class="pass-reward" id="passReward">Free coffee at 10</div>
-      <div class="pass-count" id="passCount">7/10</div>
-    </div>
+<section class="ref-hero">
+ <div class="ref-hero-bg" aria-hidden="true"></div>
+ <div class="wrap ref-hero-grid">
+  <div class="ref-hero-copy">
+   <p class="ref-eyebrow">For shops, gyms, cafés &amp; more</p>
+   <h1>Turn one-time visitors into <em>repeat customers.</em></h1>
+   <p class="ref-lede">Digital loyalty cards in Apple Wallet and Google Wallet. Easy for your customers. Powerful for your business.</p>
+   <div class="btn-row"><a class="btn btn-primary" href="pricing.html">Start free trial <span aria-hidden="true">→</span></a><a class="btn btn-ghost ref-video" href="getting-started.html"><span class="play">▶</span> See how it works</a></div>
+   <div class="hero-facts"><span>✓ No app for customers</span><span>✓ Set up in minutes</span><span>✓ Cancel anytime</span></div>
   </div>
-</div>
-      <div class="demo-row">
-        <button class="btn btn-ghost" id="tap" type="button">Try it — add a stamp</button>
-        <span class="demo-note">A demo card, not a real one.</span>
-      </div>
-    </div>
+  <div class="ref-hero-visual">
+   <div class="ref-phone"><div class="phone-top"><span>9:41</span><span>●●● ▰</span></div><div class="phone-island"></div><div class="wallet-label">Wallet</div>
+    <div class="wallet-pass"><img src="assets/art/lift640/loyalty_stamp--tapri-neon.webp" alt="Rivet Coffee digital loyalty card design" /><div class="wallet-pass-info"><strong>Rivet Coffee</strong><span>Loyalty Card</span><div class="wallet-stamps"><i>☕</i><i>☕</i><i>☕</i><i>☕</i><i>☕</i><i>☕</i><i>☕</i><i></i><i></i><i></i></div><b>7 / 10 Stamps</b><small>Free coffee at 10</small></div></div>
+    <div class="wallet-qr"><span>▦</span><small>Scan to earn a stamp</small></div>
+    <div class="wallet-home"></div>
+   </div>
+   <div class="wallet-callout callout-apple"><span class="wallet-icon">▰</span><span><b>Add to</b><br/>Apple Wallet</span></div>
+   <div class="wallet-callout callout-google"><span class="wallet-icon">▰</span><span><b>Add to</b><br/>Google Wallet</span></div>
+   <div class="hero-note">A loyalty card your customers keep.</div>
   </div>
+ </div>
 </section>
-
-
-<section class="scroller band band-2" data-demo="how" style="--scroll-len:320vh">
-  <div class="stage">
-    <div class="wrap stage-grid">
-      <div>
-        <h2>Three things happen. That is the whole product.</h2>
-        <ol class="sx"><li data-i="0"><span class="n">1</span><b>They scan the QR on your counter</b><span>Exactly like a UPI scan. One tap and the card is saved. No app, no form, no email address.</span></li><li data-i="1"><span class="n">2</span><b>Your staff scan it back</b><span>Any phone does it. The stamp goes up while the customer is still standing there.</span></li><li data-i="2"><span class="n">3</span><b>The card updates itself</b><span>Change the reward or your branding from your laptop. Every card already issued changes with it.</span></li></ol>
-      </div>
-      <div>
-        <div class="screen" data-step="0">
-          <div class="panel" data-p="0">
-            <div class="qr" aria-hidden="true"><i></i><i></i><i></i><i class="o"></i><i></i><i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i></i><i></i><i class="o"></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i class="o"></i><i></i><i></i><i class="o"></i><i></i><i></i><i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i></div>
-            <p class="qr-note">A demo pattern, not a real code.</p>
-          </div>
-          <div class="panel" data-p="1"><div class="wallet-head">Wallet</div><div class="sx-pass">
-  <img src="assets/art/lift320/loyalty_stamp--tapri-neon.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="sx-in">
-    <div class="sx-shop"><span class="m">RC</span>Rivet Coffee</div>
-    <div>
-      <div class="sx-dots" data-dots><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="sx-foot">
-        <span data-reward>Scan to start</span>
-        <span class="sx-count" data-count>0/10</span>
-      </div>
-    </div>
-  </div>
-</div><div class="wallet"><div class="peek"><span class="d"></span><span class="l">Boarding pass</span></div><div class="peek"><span class="d"></span><span class="l">Metro card</span></div><div class="peek"><span class="d"></span><span class="l">Cinema ticket</span></div></div></div>
-          <div class="panel" data-p="2">
-            <div class="wallet-head">Wallet</div><div class="sx-pass">
-  <img src="assets/art/lift320/loyalty_stamp--tapri-neon.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="sx-in">
-    <div class="sx-shop"><span class="m">RC</span>Rivet Coffee</div>
-    <div>
-      <div class="sx-dots" data-dots><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="sx-foot">
-        <span data-reward>Scan to start</span>
-        <span class="sx-count" data-count>0/10</span>
-      </div>
-    </div>
-  </div>
-</div><div class="wallet"><div class="peek"><span class="d"></span><span class="l">Boarding pass</span></div><div class="peek"><span class="d"></span><span class="l">Metro card</span></div><div class="peek"><span class="d"></span><span class="l">Cinema ticket</span></div></div>
-            <p class="qr-note">Reward changed from your end. Their card followed.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<section class="band band-2"><div class="wrap">
-  <div class="sec-head"><h2>From the poster on your counter to the reward in their hand.</h2><p class="lede">Four steps. The customer downloads nothing and your staff learn nothing new.</p></div>
-  <div class="info-grid"><figure class="info rv">
-  <img src="assets/art/scene320/ex_join.webp" alt="" loading="lazy" width="480" height="270" />
-  <figcaption>
-    <span class="info-n">1</span>
-    <strong>They scan your poster</strong>
-    <p>A code on the counter. It opens the card in the wallet they already have — no app store, no sign-up form, no password.</p>
-  </figcaption></figure><figure class="info rv">
-  <img src="assets/art/scene320/ex_wallet.webp" alt="" loading="lazy" width="480" height="270" />
-  <figcaption>
-    <span class="info-n">2</span>
-    <strong>The card sits with their tickets</strong>
-    <p>Next to the boarding passes and metro cards. Not buried in a folder of apps they opened once.</p>
-  </figcaption></figure><figure class="info rv">
-  <img src="assets/art/scene320/ex_scan.webp" alt="" loading="lazy" width="480" height="270" />
-  <figcaption>
-    <span class="info-n">3</span>
-    <strong>Your staff scan it at the till</strong>
-    <p>A web page on the phone in their pocket. About a second, and the queue keeps moving.</p>
-  </figcaption></figure><figure class="info rv">
-  <img src="assets/art/scene320/ex_reward.webp" alt="" loading="lazy" width="480" height="270" />
-  <figcaption>
-    <span class="info-n">4</span>
-    <strong>The reward lands, and it resets</strong>
-    <p>The count goes up on their phone while they are still in front of you. On the tenth, the reward is simply there.</p>
-  </figcaption></figure></div>
+<section class="benefit-strip"><div class="wrap benefit-grid">
+ <div><span class="benefit-icon">▦</span><b>QR Onboarding</b><p>Customers add your card in seconds</p></div>
+ <div><span class="benefit-icon">▱</span><b>Wallet Cards</b><p>Works with Apple Wallet and Google Wallet</p></div>
+ <div><span class="benefit-icon">♧</span><b>Stay in Touch</b><p>Send up to 3 offers per customer/month</p></div>
+ <div><span class="benefit-icon">⌖</span><b>Nearby Visibility</b><p>Your card can surface when customers are near your shop</p></div>
 </div></section>
-
-<section class="band band-3">
-  <div class="wrap">
-    <div class="sec-head"><h2>Your customer is already doing this.</h2></div>
-    <div class="proof">
-      <div class="rv">
-        <div class="proof-fig"><span data-tally="96">96</span><span class="u">%</span></div>
-        <p>of India&rsquo;s internet runs over a mobile network, not a fixed line. The phone is the only screen that matters.</p>
-      </div>
-      <div class="rv">
-        <div class="proof-fig"><span data-tally="2471">2,471</span><span class="u">crore</span></div>
-        <p>UPI payments in one month. Scanning a QR at a counter is not a new habit you have to teach anybody.</p>
-      </div>
-      <div class="rv">
-        <div class="proof-fig"><span data-tally="109">109</span><span class="u">crore</span></div>
-        <p>internet subscriptions in India — and both wallets already ship on those phones.</p>
-      </div>
-    </div>
-    <p class="small proof-src"><a class="more-link" href="research/india-loyalty-statistics.html">Every figure, quoted and linked &rarr;</a></p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="sec-head"><h2>Your shop&rsquo;s name in their wallet. Not ours.</h2>
-      <p class="lede">Pick a design, put your name and colours on it. What the customer opens is your shop — not a software logo with your name squeezed in a corner.</p></div>
-    <div class="grid g3"><a class="design-card rv" href="for/cafes.html">
-  <img src="assets/art/lift320/loyalty_stamp--tapri-neon.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="dc-in">
-    <div class="dc-top"><span class="dc-mark">RC</span><span class="dc-shop">Rivet Coffee</span></div>
-    <div class="dc-foot">
-      <span class="dc-reward">Every tenth chai free</span>
-      <span class="dc-stamps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
-    </div>
-  </div></a><a class="design-card rv" href="for/restaurants.html">
-  <img src="assets/art/lift320/restaurant_loyalty--set.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="dc-in">
-    <div class="dc-top"><span class="dc-mark">CP</span><span class="dc-shop">Copper Pot Kitchen</span></div>
-    <div class="dc-foot">
-      <span class="dc-reward">Points on every bill</span>
-      <span class="dc-stamps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
-    </div>
-  </div></a><a class="design-card rv" href="for/gyms.html">
-  <img src="assets/art/lift320/fitness_membership--set.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="dc-in">
-    <div class="dc-top"><span class="dc-mark">IY</span><span class="dc-shop">Iron Yard Fitness</span></div>
-    <div class="dc-foot">
-      <span class="dc-reward">Membership on the phone</span>
-      <span class="dc-stamps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
-    </div>
-  </div></a><a class="design-card rv" href="for/bakeries.html">
-  <img src="assets/art/lift320/coupon_offer--set.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="dc-in">
-    <div class="dc-top"><span class="dc-mark">SB</span><span class="dc-shop">Sunrise Bakery</span></div>
-    <div class="dc-foot">
-      <span class="dc-reward">Buy ten, get one</span>
-      <span class="dc-stamps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
-    </div>
-  </div></a><a class="design-card rv" href="for/events.html">
-  <img src="assets/art/lift320/concert_ticket--set.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="dc-in">
-    <div class="dc-top"><span class="dc-mark">ME</span><span class="dc-shop">Marquee Events</span></div>
-    <div class="dc-foot">
-      <span class="dc-reward">Entry pass, no printout</span>
-      <span class="dc-stamps"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span>
-    </div>
-  </div></a><a class="design-card rv" href="for/tuition.html">
-  <img src="assets/art/lift320/student_id--set.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="dc-in">
-    <div class="dc-top"><span class="dc-mark">SD</span><span class="dc-shop">Scholar's Desk</span></div>
-    <div class="dc-foot">
-      <span class="dc-reward">Attendance and fees</span>
-      <span class="dc-stamps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
-    </div>
-  </div></a></div>
-    <p class="small" style="margin-top:20px"><a class="more-link" href="for/">See all 18 trades →</a></p>
-  </div>
-</section>
-
-<section class="band band-2">
-  <div class="wrap">
-    <div class="sec-head"><h2>A card they keep is a customer you can count.</h2></div>
-    <div class="grid g3"><div class="card rv"><h3>Who came back</h3><p class="small" style="margin:0">Names, visit counts, days between visits. Not a guess from the till roll.</p></div><div class="card rv"><h3>Who went quiet</h3><p class="small" style="margin:0">The regular who has not come in for six weeks — listed before you notice it yourself.</p></div><div class="card rv"><h3>What a reward costs</h3><p class="small" style="margin:0">Rewards claimed against visits earned, per shop, per month.</p></div></div>
-  </div>
-</section>
-
-
-<section class="scroller" data-demo="near" id="near" style="--scroll-len:300vh">
-  <div class="stage">
-    <div class="wrap stage-grid">
-      <div>
-        <h2>Near your shop, the card comes forward on its own.</h2>
-        <ol class="sx"><li data-i="0"><span class="n">1</span><b>You pin your branches</b><span>Up to 10 locations on the card. That is the platform limit, not ours.</span></li><li data-i="1"><span class="n">2</span><b>They come near one</b><span>The phone works this out on the handset. Nothing is sent to us, and we never see where anybody is.</span></li><li data-i="2"><span class="n">3</span><b>The phone may bring the card forward</b><span>May. The phone decides whether to show it, and on iPhone it makes no sound at all.</span></li></ol>
-<div class="truth" style="margin-top:24px">
-          <h3>What this is not</h3>
-          <p>It is not a geofence you control, and we will not sell it as one. We cannot even tell you it
-          fired &mdash; the phone never tells us either.
-          <a href="features/near-you.html">The whole mechanism, plainly</a>.</p>
-        </div>
-      </div>
-      <div>
-        <div class="screen" data-step="0">
-          <div class="panel on" data-p="0" style="justify-content:flex-start">
-            <div class="lock-time">9:41</div>
-            <div class="lock-date">Tuesday 24 December</div>
-            <div class="lock-slot">
-              <div class="lock-card">
-                <span class="m">RC</span>
-                <span><span class="t">Rivet Coffee</span>
-                <span class="s">7 of 10 &middot; three to a free coffee</span></span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p class="qr-note" style="color:var(--muted);margin-top:14px">An illustration of the lock screen. On iPhone this is silent.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band band-2">
-  <div class="wrap">
-    <div class="sec-head"><h2>3 a month. Stamps do not count towards it.</h2>
-      <p class="lede">One broadcast reaches every customer holding your card. You get 3 per customer per month, then we stop you. Stamps and rewards are uncapped — that is the card working, not you talking.</p></div>
-    <div class="truth"><h3>Why the limit is the feature</h3>
-      <p>Every competitor on this page sells &ldquo;unlimited push&rdquo;. Google&rsquo;s own documentation caps push-triggering messages at three in any 24 hours and returns an error on the fourth, so unlimited was never Google&rsquo;s to offer. Our cap is lower and it is monthly, because a card that pings somebody every other day is a card they delete. <a href="research/india-loyalty-statistics.html#s11">Both quotes, from the platform docs</a>.</p></div>
-    <p class="small" style="margin-top:18px"><a class="more-link" href="features/push.html">How messages work →</a></p>
-  </div>
-</section>
-
-
-<section class=""><div class="wrap">
-  <div class="scene-grid"><div><h2>Two rung. One left. Then nothing until the month turns.</h2>
-  <p class="lede">The cap is per customer, per calendar month, and it is counted by us rather than trusted to you. When it is spent the button is gone.</p>
-  <ul class="scene-pts"><li><strong>Stamps are not messages.</strong> Scanning a card, adding a stamp, unlocking a reward — none of it touches the count.</li><li><strong>It is the customer’s cap, not yours.</strong> A customer who joined today has their own three, whatever you sent last week.</li><li><strong>Lock-screen, not a marketing blast.</strong> A short line on the phone they are already holding. That is the whole format.</li></ul></div><div class="scene-art">
-  <img src="assets/art/scene/ex_three.webp" alt="" loading="lazy" width="960" height="540" /></div></div>
+<section class="usecase-section"><div class="wrap">
+ <div class="ref-section-head"><p class="eyebrow">Works for your business</p><h2>A simple loyalty system for any customer business</h2></div>
+ <div class="usecase-grid">
+  <a class="usecase-card" href="for/cafes.html"><img src="assets/art/lift640/loyalty_stamp--tapri-neon.webp" alt="Café loyalty card" /><span class="usecase-shade"></span><span class="usecase-copy"><b>☕ Cafés &amp; Restaurants</b><small>Repeat visits, free items, special offers</small></span></a>
+  <a class="usecase-card" href="for/gyms.html"><img src="assets/art/lift640/fitness_membership--set.webp" alt="Gym membership card" /><span class="usecase-shade"></span><span class="usecase-copy"><b>♧ Gyms &amp; Fitness</b><small>Attendance rewards, member perks</small></span></a>
+  <a class="usecase-card" href="for/car-washes.html"><img src="assets/art/lift640/vehicle_service--set.webp" alt="Car wash loyalty card" /><span class="usecase-shade"></span><span class="usecase-copy"><b>♧ Car Wash &amp; Detailing</b><small>Wash packages, loyalty rewards</small></span></a>
+  <a class="usecase-card" href="for/salons.html"><img src="assets/art/lift640/salon_booking--set.webp" alt="Salon loyalty card" /><span class="usecase-shade"></span><span class="usecase-copy"><b>✂ Salons &amp; Spas</b><small>Repeat bookings, member benefits</small></span></a>
+ </div>
 </div></section>
-
-<section>
-  <div class="wrap">
-    <div class="sec-head"><h2>Pick your trade.</h2></div>
-    <div class="trade-grid"><a class="mini-pass rv" href="for/cafes.html">
-  <img src="assets/art/lift320/loyalty_stamp--tapri-neon.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="mini-in">
-    <div class="mini-name">Cafés</div>
-    <div class="mini-stamps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
-  </div></a><a class="mini-pass rv" href="for/restaurants.html">
-  <img src="assets/art/lift320/restaurant_loyalty--set.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="mini-in">
-    <div class="mini-name">Restaurants</div>
-    <div class="mini-stamps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
-  </div></a><a class="mini-pass rv" href="for/gyms.html">
-  <img src="assets/art/lift320/fitness_membership--set.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="mini-in">
-    <div class="mini-name">Gyms</div>
-    <div class="mini-stamps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-  </div></a><a class="mini-pass rv" href="for/car-washes.html">
-  <img src="assets/art/lift320/vehicle_service--set.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="mini-in">
-    <div class="mini-name">Car washes</div>
-    <div class="mini-stamps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
-  </div></a><a class="mini-pass rv" href="for/salons.html">
-  <img src="assets/art/lift320/salon_booking--set.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="mini-in">
-    <div class="mini-name">Salons and spas</div>
-    <div class="mini-stamps"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
-  </div></a><a class="mini-pass rv" href="for/bakeries.html">
-  <img src="assets/art/lift320/coupon_offer--set.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="mini-in">
-    <div class="mini-name">Bakeries</div>
-    <div class="mini-stamps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
-  </div></a><a class="mini-pass rv" href="for/retail.html">
-  <img src="assets/art/lift320/retail_loyalty--set.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="mini-in">
-    <div class="mini-name">Retail</div>
-    <div class="mini-stamps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
-  </div></a><a class="mini-pass rv" href="for/pet-care.html">
-  <img src="assets/art/lift320/pet_care--set.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="mini-in">
-    <div class="mini-name">Pet care</div>
-    <div class="mini-stamps"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
-  </div></a><a class="mini-pass rv" href="for/clinics.html">
-  <img src="assets/art/lift320/clinic_queue--set.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="mini-in">
-    <div class="mini-name">Clinics</div>
-    <div class="mini-stamps"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
-  </div></a><a class="mini-pass rv" href="for/hotels.html">
-  <img src="assets/art/lift320/hotel_stay--set.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="mini-in">
-    <div class="mini-name">Hotels</div>
-    <div class="mini-stamps"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
-  </div></a><a class="mini-pass rv" href="for/cinemas.html">
-  <img src="assets/art/lift320/cinema_ticket--set.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="mini-in">
-    <div class="mini-name">Cinemas</div>
-    <div class="mini-stamps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
-  </div></a><a class="mini-pass rv" href="for/parking.html">
-  <img src="assets/art/lift320/parking_pass--set.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="mini-in">
-    <div class="mini-name">Parking</div>
-    <div class="mini-stamps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
-  </div></a><a class="mini-pass rv" href="for/tuition.html">
-  <img src="assets/art/lift320/student_id--set.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="mini-in">
-    <div class="mini-name">Coaching and tuition</div>
-    <div class="mini-stamps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-  </div></a><a class="mini-pass rv" href="for/events.html">
-  <img src="assets/art/lift320/concert_ticket--set.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="mini-in">
-    <div class="mini-name">Events</div>
-    <div class="mini-stamps"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
-  </div></a><a class="mini-pass rv" href="for/transport.html">
-  <img src="assets/art/lift320/rail_ticket--set.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="mini-in">
-    <div class="mini-name">Travel and transport</div>
-    <div class="mini-stamps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
-  </div></a><a class="mini-pass rv" href="for/garages.html">
-  <img src="assets/art/lift320/fleet_compliance--set.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="mini-in">
-    <div class="mini-name">Garages and service</div>
-    <div class="mini-stamps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
-  </div></a><a class="mini-pass rv" href="for/deposits.html">
-  <img src="assets/art/lift320/reusable_deposit--set.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="mini-in">
-    <div class="mini-name">Refills and deposits</div>
-    <div class="mini-stamps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-  </div></a><a class="mini-pass rv" href="for/offices.html">
-  <img src="assets/art/lift320/employee_access--set.webp" alt="" loading="lazy" width="320" height="213" />
-  <div class="mini-in">
-    <div class="mini-name">Offices and campuses</div>
-    <div class="mini-stamps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
-  </div></a></div>
-  </div>
-</section>
-
-
-<section class=""><div class="wrap">
-  <div class="scene-grid flip"><div class="scene-art">
-  <img src="assets/art/scene/ex_paper.webp" alt="" loading="lazy" width="960" height="540" /></div><div><h2>The punch card already works. It just cannot tell you anything.</h2>
-  <p class="lede">Nobody is replacing a paper card because paper is broken. They are replacing it because a drawer full of stamped cards is a year of customer behaviour you never got to read.</p>
-  <ul class="scene-pts"><li><strong>It cannot be left at home.</strong> The phone is already in their hand at the counter.</li><li><strong>It cannot be forged.</strong> A stamp is a scan against your own record, not an ink mark anyone can copy.</li><li><strong>It counts for you.</strong> Who comes weekly, who has gone quiet, what a reward costs you — none of which a paper card could ever say.</li></ul></div></div>
+<section class="dashboard-section"><div class="wrap dashboard-grid">
+ <div class="dashboard-copy"><p class="eyebrow">Know your customers</p><h2>Keep customers coming back</h2><p>Track visits, redemptions and customer engagement. Run timely offers and build long-term loyalty.</p>
+ <ul class="tick-list"><li>View customer activity</li><li>See repeat visit trends</li><li>Measure reward redemptions</li></ul></div>
+ <div class="dashboard-mock"><div class="dash-sidebar"><b>▣ Passlyte</b><span class="active">▦ Overview</span><span>♙ Customers</span><span>♧ Campaigns</span><span>▤ Cards</span><span>⌖ Locations</span><span>⚙ Settings</span></div><div class="dash-main"><div class="dash-top"><b>Overview</b><span>Last 30 Days⌄</span></div><div class="dash-kpis"><div><small>Total Customers</small><b>1,248</b></div><div><small>Repeat Customers</small><b>38%</b></div><div><small>Stamps Issued</small><b>4,982</b></div><div><small>Redemptions</small><b>412</b></div></div><div class="dash-charts"><div class="dash-chart"><b>Customer Visits</b><svg viewBox="0 0 420 130" role="img" aria-label="Illustrative upward customer visits trend"><path d="M8 110 C45 95 48 103 78 85 S120 91 150 70 S190 78 218 58 S255 70 286 48 S325 58 352 30 S390 40 412 10" fill="none" stroke="#2459ee" stroke-width="4" stroke-linecap="round"/><path d="M8 110 C45 95 48 103 78 85 S120 91 150 70 S190 78 218 58 S255 70 286 48 S325 58 352 30 S390 40 412 10 L412 130 L8 130Z" fill="#2459ee" opacity=".08"/></svg><small>1 Apr　　 8 Apr　　 15 Apr　　 22 Apr　　 30 Apr</small></div><div class="dash-rate"><b>Redemption Rate</b><div class="donut"><span>8.3%</span></div></div></div></div></div>
 </div></section>
-
-<section class="band band-2">
-  <div class="wrap">
-    <div class="sec-head"><h2>Paper, your own app, or the wallet they already use.</h2></div>
-    <div class="cmp-wrap"><table class="cmp">
-      <thead><tr><th scope="col">&nbsp;</th><th scope="col">Paper card</th><th scope="col">Your own app</th><th scope="col" class="us">Passlyte</th></tr></thead>
-      <tbody><tr><th scope="row">Getting it to them</th><td data-h="Paper card">Printed, handed over</td><td data-h="Your own app">They install an app first</td><td class="us" data-h="Passlyte">One scan, into the wallet they have</td></tr><tr><th scope="row">When they lose it</th><td data-h="Paper card">It is gone, and so is the count</td><td data-h="Your own app">They reinstall and start again</td><td class="us" data-h="Passlyte">It is on the phone. Nothing to lose</td></tr><tr><th scope="row">Reaching them after</th><td data-h="Paper card">You cannot</td><td data-h="Your own app">Push, if they allowed it</td><td class="us" data-h="Passlyte">Lock screen, 3 a month per person</td></tr><tr><th scope="row">What you learn</th><td data-h="Paper card">Nothing</td><td data-h="Your own app">Whatever you built</td><td class="us" data-h="Passlyte">Visits, gaps, rewards, per branch</td></tr><tr><th scope="row">What it costs you</th><td data-h="Paper card">Printing, every time</td><td data-h="Your own app">A developer and a store listing</td><td class="us" data-h="Passlyte">₹1,499 a month, per shop</td></tr></tbody>
-    </table></div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap" style="max-width:860px">
-    <div class="sec-head"><h2>The ones every owner asks first.</h2></div>
-    <div class="faq"><details open><summary>Does my customer need an app?</summary><div class="a"><p>No. Apple Wallet and Google Wallet are already on the phone. The card goes in there, beside their tickets.</p></div></details><details><summary>Do I need a new till?</summary><div class="a"><p>No. Your staff use the phone in their pocket. Nothing to install, nothing to plug in.</p></div></details><details><summary>What does it cost?</summary><div class="a"><p>₹1,499 a month per shop, 500 customers included, then ₹399 per 500. 14 days free, 30 days to get your money back. <a href="pricing.html">Full pricing</a>.</p></div></details><details><summary>Will it ping them when they walk past?</summary><div class="a"><p>Not the way it is usually sold. You pin up to 10 locations and the phone decides — silently on iPhone, and on Android only if the customer allowed always-on location. <a href="features/near-you.html">What it actually does</a>.</p></div></details><details><summary>Whose customer list is it?</summary><div class="a"><p>Yours. Export it in full, whenever you like, and take it with you if you leave.</p></div></details></div>
-  </div>
-</section>
-
-<section class="band band-ink">
-  <div class="wrap" style="text-align:center;max-width:720px">
-    <h2 style="color:#fff">Put a card in the pocket that is already in your queue.</h2>
-    <p class="lede" style="margin:0 auto 26px">14 days free. 30 days to change your mind after that. Your logo on the card the first day.</p>
-    <div class="btn-row" style="justify-content:center">
-      <a class="btn btn-primary" href="pricing.html">See the price <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-      <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.3)" href="https://wa.me/917972717295">Ask on WhatsApp</a>
-    </div>
-  </div>
-</section>
-
+<section class="pricing-preview"><div class="wrap pricing-preview-grid"><div><p class="eyebrow">Simple, transparent pricing</p><h2>Choose a plan that fits your business</h2><p>Start free. Upgrade as you grow.</p></div><div class="preview-plan"><b>Standard</b><div class="preview-price">₹1,499 <small>/ month</small></div><ul><li>Up to 500 customers</li><li>Wallet cards (Apple &amp; Google)</li><li>Campaigns &amp; wallet messages</li><li>Analytics &amp; reports</li></ul><a href="pricing.html" class="btn btn-ghost">See full plan</a></div><div class="preview-plan featured"><b>Growing business</b><div class="preview-price">₹1,499 <small>/ month</small></div><ul><li>500 customers included</li><li>Multiple loyalty cards</li><li>Up to 3 broadcasts per customer/month</li><li>Analytics &amp; reports</li></ul><a href="pricing.html" class="btn btn-primary">Start free trial</a></div></div></section>
+<section class="ref-final-cta"><div class="wrap"><p class="eyebrow">Ready when you are</p><h2>Give your regulars a reason to return.</h2><p>14 days free. ₹1,499 per shop per month. No setup fee.</p><a class="btn btn-primary" href="pricing.html">Start your free trial →</a></div></section>
 </main>
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <img src="assets/brand/logo.webp" alt="Passlyte" width="540" height="143" style="height:26px;width:auto;margin-bottom:14px" />
-        <p class="small" style="max-width:34ch;color:rgba(255,255,255,.72)">Loyalty cards that live in Apple Wallet and Google Wallet. Built in Pune, for shops in India.</p>
-        <p class="small" style="margin-top:14px"><a href="https://wa.me/917972717295">WhatsApp us</a> · <a href="mailto:hello@passlyte.com">hello@passlyte.com</a></p>
-      </div>
-      <div><h4>Product</h4><ul><li><a href="features/stamp-cards.html">Stamp cards</a></li><li><a href="features/points-cards.html">Points cards</a></li><li><a href="features/memberships.html">Memberships</a></li><li><a href="features/push.html">Push messages</a></li><li><a href="features/near-you.html">Near your shop</a></li><li><a href="features/counter.html">At the counter</a></li><li><a href="features/">All features</a></li></ul></div>
-      <div><h4>Trades</h4><ul><li><a href="for/cafes.html">Cafés</a></li><li><a href="for/restaurants.html">Restaurants</a></li><li><a href="for/gyms.html">Gyms</a></li><li><a href="for/car-washes.html">Car washes</a></li><li><a href="for/salons.html">Salons and spas</a></li><li><a href="for/bakeries.html">Bakeries</a></li><li><a href="for/retail.html">Retail</a></li><li><a href="for/">All trades</a></li></ul></div>
-      <div><h4>More</h4><ul>
-        <li><a href="pricing.html">Pricing</a></li>
-        <li><a href="getting-started.html">Getting started</a></li>
-        <li><a href="research/">Research</a></li>
-        <li><a href="research/india-loyalty-statistics.html">India statistics</a></li>
-      </ul></div>
-    </div>
-    <div class="foot-base">
-      <span>© 2026 Passlyte. Apple Wallet and Google Wallet are trademarks of their respective owners.</span>
-      <span>Made in Pune</span>
-    </div>
-  </div>
-</footer>
+<footer class="foot"><div class="wrap"><div class="foot-grid">
+ <div><img src="assets/brand/logo.webp" alt="Passlyte" width="540" height="143" style="height:26px;width:auto;margin-bottom:14px" /><p class="small" style="max-width:34ch;color:rgba(255,255,255,.72)">Loyalty cards that live in Apple Wallet and Google Wallet. Built in Pune, for shops in India.</p><p class="small" style="margin-top:14px"><a href="https://wa.me/917972717295">WhatsApp us</a> · <a href="mailto:hello@passlyte.com">hello@passlyte.com</a></p></div>
+ <div><h4>Product</h4><ul><li><a href="features/stamp-cards.html">Stamp cards</a></li><li><a href="features/points-cards.html">Points cards</a></li><li><a href="features/memberships.html">Memberships</a></li><li><a href="features/push.html">Push messages</a></li><li><a href="features/analytics.html">Analytics</a></li></ul></div>
+ <div><h4>Use cases</h4><ul><li><a href="for/cafes.html">Cafés</a></li><li><a href="for/gyms.html">Gyms</a></li><li><a href="for/car-washes.html">Car washes</a></li><li><a href="for/salons.html">Salons &amp; spas</a></li></ul></div>
+ <div><h4>More</h4><ul><li><a href="pricing.html">Pricing</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="research/">Research</a></li></ul></div>
+</div><div class="foot-base"><span>© 2026 Passlyte. Apple Wallet and Google Wallet are trademarks of their respective owners.</span><span>Made in Pune</span></div></div></footer>
 <script src="assets/site.js" defer></script>
-</body>
-</html>
+</body></html>
