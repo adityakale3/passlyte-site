@@ -93,6 +93,16 @@ def icon(name, size=15):
       'phone':'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
       'arrow':'<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
       'shield':'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>',
+      # A glyph that reads as a code, not a code: four corner blocks, no
+      # payload. Nothing here is scannable and nothing is meant to be.
+      'qr':'<rect x="3" y="3" width="7" height="7" rx="1"/>'
+           '<rect x="14" y="3" width="7" height="7" rx="1"/>'
+           '<rect x="3" y="14" width="7" height="7" rx="1"/>'
+           '<path d="M14 14h3v3h-3zM20 20h1M17 21v-1"/>',
+      'wallet':'<rect x="2.5" y="5.5" width="19" height="14" rx="2.5"/>'
+               '<path d="M2.5 10h19"/><circle cx="17.5" cy="15" r="1.3"/>',
+      'bell':'<path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7Z"/>'
+             '<path d="M10.5 20a2 2 0 0 0 3 0"/>',
     }[name]
     return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" '
             f'stroke="currentColor" stroke-width="2.1" stroke-linecap="round" '
@@ -102,7 +112,17 @@ def rel(depth):
     """Path prefix back to the site root."""
     return '../' * depth if depth else ''
 
-def shell(*, title, desc, body, depth=0, current=None, extra_head=''):
+def shell(*, title, desc, body, depth=0, current=None, extra_head='',
+          nav_dark=False):
+    """The page frame.
+
+    nav_dark is for a page whose hero runs up behind the navigation, which the
+    home page does. The two wordmarks are named for the background they sit
+    ON, not for their own colour: logo-light.webp is the dark mark for light
+    backgrounds (mean luminance 69/255) and logo.webp is the pale one for dark
+    backgrounds (192/255). Floating the normal bar over a navy hero therefore
+    hides the wordmark completely, which is exactly what it did.
+    """
     r = rel(depth)
     home = r if r else './'
     CUR = ' aria-current="page"'
@@ -116,6 +136,20 @@ def shell(*, title, desc, body, depth=0, current=None, extra_head=''):
 
     nav_links    = ''.join(navlink(l, h) for l, h in NAV)
     drawer_links = ''.join(navlink(l, h) for l, h in NAV)
+
+    nav_cls = ' nav-over' if nav_dark else ''
+    # The bar is sticky and turns solid white once scrolled (site.js adds
+    # .stuck). A page whose hero sits behind it therefore needs BOTH marks:
+    # the pale one while it floats over the dark hero, the dark one once the
+    # bar is white. Shipping only one leaves the wordmark invisible at one
+    # end of the scroll or the other. CSS does the swap, so there is no JS
+    # and no flash.
+    def _logo(f, cls=''):
+        c = f' class="{cls}"' if cls else ''
+        return (f'<img src="{r}assets/brand/{f}" alt="Passlyte" '
+                f'width="540" height="143"{c} />')
+    nav_logo = (_logo('logo.webp', 'logo-dark-bg') + _logo('logo-light.webp', 'logo-light-bg')
+                if nav_dark else _logo('logo-light.webp'))
 
     foot_trades = ''.join(
         f'<li><a href="{r}for/{s}.html">{e(n)}</a></li>' for s, n, *_ in TRADES[:7])
@@ -139,10 +173,10 @@ def shell(*, title, desc, body, depth=0, current=None, extra_head=''):
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav" id="nav">
+<header class="nav{nav_cls}" id="nav">
   <div class="wrap nav-in">
     <a class="nav-logo" href="{home}" aria-label="Passlyte home">
-      <img src="{r}assets/brand/logo-light.webp" alt="Passlyte" width="540" height="143" />
+      {nav_logo}
     </a>
     <nav class="nav-links" aria-label="Main">{nav_links}</nav>
     <div class="nav-cta">
@@ -610,13 +644,17 @@ def page_home():
     ]
 
     body = f'''
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>The loyalty card lives in the phone they already carry.</h1>
-      <p class="lede">Your customer already scans a QR code to pay you. This is the same motion. One scan and your card sits in their wallet, next to their train ticket — counting itself, every visit.</p>
+<section class="ref-hero">
+  <div class="ref-hero-bg" aria-hidden="true"></div>
+  <div class="wrap ref-hero-grid">
+    <div class="ref-hero-copy">
+      <p class="ref-eyebrow">For shops, gyms, cafés and more</p>
+      <h1>Turn one-time visitors into <em>repeat customers.</em></h1>
+      <p class="ref-lede">A loyalty card in Apple Wallet and Google Wallet. Your customer
+      already scans a QR code to pay you; this is the same motion. One scan and the card
+      sits next to their train ticket, counting itself every visit.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="pricing.html">See the price {icon('arrow')}</a>
+        <a class="btn btn-primary" href="pricing.html">Start the free {TRIAL_DAYS} days {icon('arrow')}</a>
         <a class="btn btn-ghost" href="getting-started.html">How it works</a>
       </div>
       <div class="hero-facts">
@@ -625,13 +663,37 @@ def page_home():
         <span>{icon('check')} {TRIAL_DAYS} days free</span>
       </div>
     </div>
-    <div>
-      {pass_card()}
-      <div class="demo-row">
-        <button class="btn btn-ghost" id="tap" type="button">Try it — add a stamp</button>
-        <span class="demo-note">A demo card, not a real one.</span>
+    <div class="ref-hero-visual">
+      <div class="ref-phone">
+        <div class="phone-island" aria-hidden="true"></div>
+        <div class="phone-top"><span>9:41</span><span class="phone-status" aria-hidden="true"></span></div>
+        <div class="wallet-label">Wallet</div>
+        {pass_card(interactive=True)}
+        <div class="wallet-qr">{icon('qr', 20)}<small>Scan to earn a stamp</small></div>
+        <div class="wallet-home" aria-hidden="true"></div>
       </div>
+      <div class="wallet-callout callout-apple">{icon('wallet', 17)}<span><b>Add to</b>Apple Wallet</span></div>
+      <div class="wallet-callout callout-google">{icon('wallet', 17)}<span><b>Add to</b>Google Wallet</span></div>
     </div>
+  </div>
+  <!-- Outside .ref-hero-visual on purpose: inside it, this row sat on top of
+       the artwork and ran off the right edge at 1143px. -->
+  <div class="wrap demo-row">
+    <button class="btn btn-ghost" id="tap" type="button">Try it — add a stamp</button>
+    <span class="demo-note">A demo card, not a real one.</span>
+  </div>
+</section>
+
+<section class="benefit-strip">
+  <div class="wrap benefit-grid">
+    <div><span class="benefit-icon">{icon('qr', 20)}</span><b>One scan to join</b>
+      <p>A code by your till. No app, no account, no form to fill in.</p></div>
+    <div><span class="benefit-icon">{icon('wallet', 20)}</span><b>Both wallets</b>
+      <p>Apple Wallet and Google Wallet, from the same sign-up page.</p></div>
+    <div><span class="benefit-icon">{icon('bell', 20)}</span><b>{PUSH_CAP} messages a month</b>
+      <p>A hard cap, per customer. Stamps are never capped.</p></div>
+    <div><span class="benefit-icon">{icon('pin', 20)}</span><b>Near your shop</b>
+      <p>The card can surface on the lock screen nearby. Apple and Google decide when.</p></div>
   </div>
 </section>
 
@@ -743,7 +805,7 @@ def page_home():
         desc=('Digital loyalty cards that live in Apple Wallet and Google Wallet. '
               'No app for your customers, nothing new at your till. '
               f'{PRICE_MONTH} a month per shop.'),
-        body=body, depth=0)
+        body=body, depth=0, nav_dark=True)
 
 
 # --------------------------------------------------------------------------
