@@ -15,10 +15,10 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav" id="nav">
+<header class="nav nav-over" id="nav">
   <div class="wrap nav-in">
     <a class="nav-logo" href="./" aria-label="Passlyte home">
-      <img src="assets/brand/logo-light.webp" alt="Passlyte" width="540" height="143" />
+      <img src="assets/brand/logo.webp" alt="Passlyte" width="540" height="143" class="logo-dark-bg" /><img src="assets/brand/logo-light.webp" alt="Passlyte" width="540" height="143" class="logo-light-bg" />
     </a>
     <nav class="nav-links" aria-label="Main"><a href="features/">Features</a><a href="for/">Trades</a><a href="pricing.html">Pricing</a><a href="research/">Research</a></nav>
     <div class="nav-cta">
@@ -37,13 +37,17 @@
 </div>
 <main id="main">
 
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>The loyalty card lives in the phone they already carry.</h1>
-      <p class="lede">Your customer already scans a QR code to pay you. This is the same motion. One scan and your card sits in their wallet, next to their train ticket — counting itself, every visit.</p>
+<section class="ref-hero">
+  <div class="ref-hero-bg" aria-hidden="true"></div>
+  <div class="wrap ref-hero-grid">
+    <div class="ref-hero-copy">
+      <p class="ref-eyebrow">For shops, gyms, cafés and more</p>
+      <h1>Turn one-time visitors into <em>repeat customers.</em></h1>
+      <p class="ref-lede">A loyalty card in Apple Wallet and Google Wallet. Your customer
+      already scans a QR code to pay you; this is the same motion. One scan and the card
+      sits next to their train ticket, counting itself every visit.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="pricing.html">See the price <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        <a class="btn btn-primary" href="pricing.html">Start the free 14 days <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
         <a class="btn btn-ghost" href="getting-started.html">How it works</a>
       </div>
       <div class="hero-facts">
@@ -52,8 +56,12 @@
         <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> 14 days free</span>
       </div>
     </div>
-    <div>
-      <div class="pass" id="passCard">
+    <div class="ref-hero-visual">
+      <div class="ref-phone">
+        <div class="phone-island" aria-hidden="true"></div>
+        <div class="phone-top"><span>9:41</span><span class="phone-status" aria-hidden="true"></span></div>
+        <div class="wallet-label">Wallet</div>
+        <div class="pass" id="passCard">
   <div class="pass-art" style="background-image:url('assets/art/lift640/loyalty_stamp--tapri-neon.webp')"></div>
   <div class="pass-scrim"></div>
   <div class="pass-in">
@@ -68,11 +76,31 @@
     </div>
   </div>
 </div>
-      <div class="demo-row">
-        <button class="btn btn-ghost" id="tap" type="button">Try it — add a stamp</button>
-        <span class="demo-note">A demo card, not a real one.</span>
+        <div class="wallet-qr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 20h1M17 21v-1"/></svg><small>Scan to earn a stamp</small></div>
+        <div class="wallet-home" aria-hidden="true"></div>
       </div>
+      <div class="wallet-callout callout-apple"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><circle cx="17.5" cy="15" r="1.3"/></svg><span><b>Add to</b>Apple Wallet</span></div>
+      <div class="wallet-callout callout-google"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><circle cx="17.5" cy="15" r="1.3"/></svg><span><b>Add to</b>Google Wallet</span></div>
     </div>
+  </div>
+  <!-- Outside .ref-hero-visual on purpose: inside it, this row sat on top of
+       the artwork and ran off the right edge at 1143px. -->
+  <div class="wrap demo-row">
+    <button class="btn btn-ghost" id="tap" type="button">Try it — add a stamp</button>
+    <span class="demo-note">A demo card, not a real one.</span>
+  </div>
+</section>
+
+<section class="benefit-strip band">
+  <div class="wrap benefit-grid">
+    <div><span class="benefit-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 20h1M17 21v-1"/></svg></span><b>One scan to join</b>
+      <p>A code by your till. No app, no account, no form to fill in.</p></div>
+    <div><span class="benefit-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><circle cx="17.5" cy="15" r="1.3"/></svg></span><b>Both wallets</b>
+      <p>Apple Wallet and Google Wallet, from the same sign-up page.</p></div>
+    <div><span class="benefit-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7Z"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg></span><b>3 messages a month</b>
+      <p>A hard cap, per customer. Stamps are never capped.</p></div>
+    <div><span class="benefit-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><b>Near your shop</b>
+      <p>The card can surface on the lock screen nearby. Apple and Google decide when.</p></div>
   </div>
 </section>
 
