@@ -684,7 +684,7 @@ def page_home():
   </div>
 </section>
 
-<section class="benefit-strip">
+<section class="benefit-strip band">
   <div class="wrap benefit-grid">
     <div><span class="benefit-icon">{icon('qr', 20)}</span><b>One scan to join</b>
       <p>A code by your till. No app, no account, no form to fill in.</p></div>

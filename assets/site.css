@@ -882,3 +882,27 @@ p{color:var(--muted)}
    on white. The hero has to come up under it for any of that to make sense. */
 :root{--nav-h:66px}
 .ref-hero{margin-top:calc(var(--nav-h) * -1);padding-top:calc(110px + var(--nav-h))}
+
+/* --- spacing corrections ------------------------------------------------ */
+
+/* The strip carries its own background, so it is a band. Without that class
+   `section:not(.band) + section:not(.band)` matched it after the hero and
+   zeroed its top padding, welding the icon row to the bottom of the hero.
+   That selector is right; the strip was just not declaring what it is. */
+/* section.band is (0,1,1); a class on its own cannot outrank it. */
+section.benefit-strip{padding:34px 0}
+
+/* A pinned sequence was paying for its spacing twice: section gives it
+   var(--gap) and .stage gives it another, so roughly 184px of dead ground
+   opened above "Three things happen." .stage owns the rhythm inside a
+   scroller; the section should not add to it. */
+section.scroller{padding-top:0;padding-bottom:0}
+
+/* --- the phone ----------------------------------------------------------
+   Letting the frame take its content's height stopped the overflow but left
+   a 235x287 tile, ratio 0.82, which is not a shape any phone has ever been.
+   A handset is about 0.47. The card sits at the top of the Wallet screen and
+   the scan hint drops to the bottom, which is where both actually are. */
+.ref-phone{aspect-ratio:235/498;height:auto}
+.wallet-qr{margin:0 4px 0;padding-top:12px}
+.ref-phone>.wallet-qr{margin-top:auto}
